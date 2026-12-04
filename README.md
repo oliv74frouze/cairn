@@ -28,4 +28,9 @@ Pour mettre tes données à jour, refais une archive Strava et utilise « ⟳ Do
 
 | Version | Date | Contenu |
 |---|---|---|
+| v2.5 | 04/12/2026 | Onglet Forme simplifié : écran « En bref » (5 chiffres clés), 5 catégories (Forme du moment, Progression, Format, Terrain, Cardio) avec un graphique clé chacune et « Voir le détail » ; filtres regroupés en une ligne (12 mois par défaut) ; « Mes courses » rangé dans le détail de Format |
+| v2.4 | 23/11/2026 | Synchro Garmin automatique (via relais) : nouvelles sorties, ceinture ou poignet, profils de pente, zones ; type de sortie (course, séance, endurance, récup) et filtre dans les analyses ; vitesse/FC sur les sorties d'endurance ; points forts par pente avec une courbe de vitesse réaliste ; forme d'endurance dans les estimations ; fraîcheur prévue le jour J ; ajout de courses au calendrier |
+| v2.4 β2 | 23/11/2026 | Test Garmin : champ « Adresse du relais » (Cloudflare Worker, Garmin bloquant l'accès direct depuis le navigateur) |
+| v2.4 β | 23/11/2026 | Écran « Tester ma clé Garmin » (expérimental) : vérifie l'accès à l'API personnelle Garmin depuis le téléphone, l'historique disponible et le contenu des fichiers .FIT |
+| v2.3 | 21/11/2026 | Mise à jour rapide : bouton « Ajouter mes dernières sorties » (fichier cairn_maj_….json), sans réimporter l'archive |
 | v2.2 | 17/11/2026 | Première mise en ligne : version installable (affichage téléphone, hors ligne, mises à jour automatiques) ; FC sur toutes les sorties, VO2max par la FC, charge d'entraînement, calendrier de 621 formats de course |

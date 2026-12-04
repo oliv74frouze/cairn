@@ -48,6 +48,19 @@ button.chip.on{background:var(--text-primary);color:#fff;border-color:var(--text
 .card h2{font-size:15px;margin:0 0 4px}
 .card .hint{color:var(--text-muted);font-size:12px;margin:0 0 10px;line-height:1.45}
 #map{height:calc(100vh - 170px);min-height:480px;border-radius:var(--radius);border:1px solid var(--border)}
+.cat .cathead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}.cat .cathead h2{margin:0}
+.catn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;margin-right:8px;vertical-align:2px}
+details.more{margin-top:10px;border-top:1px solid var(--border);padding-top:8px}
+details.more>summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--accent);list-style:none;padding:4px 0}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:'▸ ';}details.more[open]>summary::before{content:'▾ ';}
+details.more[open]>summary{margin-bottom:8px}
+details.fhelp{border:0;margin:-6px 0 10px;padding:0}details.fhelp>summary{font-weight:500;color:var(--text-muted);font-size:12.5px}
+.fbar select{font:inherit;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface-1)}
+.cat{scroll-margin-top:84px}
+.brief-t{margin:4px 0 8px;font-size:15px}
+.brief .tile{cursor:pointer;transition:border-color .15s}.brief .tile:hover{border-color:var(--accent)}
+.brief .tile .k b{color:var(--accent);margin-right:4px}.brief .tile .d{line-height:1.35}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
 .tile{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
 .tile .k{font-size:12px;color:var(--text-secondary);font-weight:500}
@@ -149,7 +162,7 @@ header{padding-top:max(12px,env(safe-area-inset-top))}
 </head>
 <body>
 <header>
-  <div><h1><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><ellipse cx="12" cy="19.5" rx="9" ry="3.2" fill="#52514e"/><ellipse cx="12" cy="13.6" rx="6.4" ry="2.8" fill="#7d7b75"/><ellipse cx="12" cy="8.6" rx="4.2" ry="2.3" fill="#a5a29b"/><ellipse cx="12" cy="4.4" rx="2.4" ry="1.7" fill="var(--accent)"/></svg>Cairn<span> · carnet de trail · v2.4</span></h1><div class="sub" id="subtitle"></div><div class="sub" id="gStat" style="font-size:11.5px"></div></div>
+  <div><h1><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><ellipse cx="12" cy="19.5" rx="9" ry="3.2" fill="#52514e"/><ellipse cx="12" cy="13.6" rx="6.4" ry="2.8" fill="#7d7b75"/><ellipse cx="12" cy="8.6" rx="4.2" ry="2.3" fill="#a5a29b"/><ellipse cx="12" cy="4.4" rx="2.4" ry="1.7" fill="var(--accent)"/></svg>Cairn<span> · carnet de trail · v2.5</span></h1><div class="sub" id="subtitle"></div><div class="sub" id="gStat" style="font-size:11.5px"></div></div>
   <nav>
     <a href="#carte" data-v="carte"><span class="lg">1 · Terrain de jeu</span><span class="sm"><span class="ic">🗺️</span>Terrain</span></a>
     <a href="#performance" data-v="performance"><span class="lg">2 · Sous la frontale</span><span class="sm"><span class="ic">📈</span>Forme</span></a>
@@ -174,126 +187,117 @@ header{padding-top:max(12px,env(safe-area-inset-top))}
 
 <!-- ============ PERFORMANCE ============ -->
 <section class="view" id="v-performance">
-  <div class="bar">
-    <span class="sub">Activités :</span>
-    <button class="chip on" data-pt="all">Route + trail</button>
-    <button class="chip" data-pt="Run">Route</button>
-    <button class="chip" data-pt="TrailRun">Trail</button>
-    <span class="sub" style="margin-left:12px">Période :</span>
-    <button class="chip on" data-pp="0">Tout</button>
-    <button class="chip" data-pp="3">3 ans</button>
-    <button class="chip" data-pp="1">12 mois</button>
-    <span class="sub" style="margin-left:12px">Type :</span>
-    <button class="chip on" data-pk="all">Toutes</button>
-    <button class="chip" data-pk="course">Courses</button>
-    <button class="chip" data-pk="seance">Séances</button>
-    <button class="chip" data-pk="endurance">Endurance</button>
+  <div class="bar fbar">
+    <label class="f">Sport<select id="fPt"><option value="all">Route + trail</option><option value="Run">Route</option><option value="TrailRun">Trail</option></select></label>
+    <label class="f">Période<select id="fPp"><option value="1">12 mois</option><option value="3">3 ans</option><option value="0">Tout</option></select></label>
+    <label class="f">Type de sortie<select id="fPk"><option value="all">Toutes</option><option value="course">Courses</option><option value="seance">Séances</option><option value="endurance">Endurance</option></select></label>
+    <span style="display:none">
+    <button class="chip on" data-pt="all"></button><button class="chip" data-pt="Run"></button><button class="chip" data-pt="TrailRun"></button>
+    <button class="chip on" data-pp="0"></button><button class="chip" data-pp="3"></button><button class="chip" data-pp="1"></button>
+    <button class="chip on" data-pk="all"></button><button class="chip" data-pk="course"></button><button class="chip" data-pk="seance"></button><button class="chip" data-pk="endurance"></button>
+    </span>
   </div>
-  <div class="sub" id="pkHint" style="margin:-4px 0 10px"></div>
-  <div class="tiles" id="tiles"></div>
+  <details class="more fhelp"><summary>À propos des filtres</summary>
+    <div class="sub" id="pkHint" style="margin:-4px 0 10px"></div>
+  </details>
 
-  <div class="card">
-    <h2>Tendances de forme actuelles</h2>
-    <div class="bar" style="margin:4px 0 6px"><span class="sub">Charge calculée sur :</span><button class="chip" data-la="0">Course + trail</button><button class="chip" data-la="1">Tous les sports (avec cardio)</button></div>
-    <p class="hint" id="loadHint">Charge de chaque sortie ≈ durée × intensité² (intensité = vitesse en km-effort rapportée à ton allure seuil du moment), sur le modèle du TSS. <b>Forme</b> (CTL) = moyenne de la charge sur ~6 semaines ; <b>fatigue</b> (ATL) = moyenne sur ~1 semaine ; <b>fraîcheur</b> (TSB) = forme − fatigue. Ces repères sont des estimations à partir de l'allure, pas des mesures.</p>
-    <div class="diag" id="trendDiag"></div>
-    <div class="tiles" id="trendTiles" style="margin-bottom:8px"></div>
-    <div class="grid2">
-      <div><div class="sub" style="font-weight:600;margin-bottom:4px">Forme, fatigue et fraîcheur</div><div id="pLoad" class="plot" style="height:340px"></div></div>
-      <div><div class="sub" style="font-weight:600;margin-bottom:4px">Volume hebdomadaire (16 dernières semaines)</div><div id="pWeek" class="plot" style="height:340px"></div></div>
-    </div>
+  <h3 class="brief-t">En bref</h3>
+  <div class="tiles brief" id="brief"></div>
+
+  <div class="card cat" id="cat-forme">
+    <div class="cathead"><h2><span class="catn">1</span>Forme du moment</h2><span class="sub">Suis-je frais ou fatigué ?</span></div>
+    <div id="pLoad" class="plot" style="height:320px"></div>
+    <details class="more"><summary>Voir le détail</summary>
+        <div class="bar" style="margin:4px 0 6px"><span class="sub">Charge calculée sur :</span><button class="chip" data-la="0">Course + trail</button><button class="chip" data-la="1">Tous les sports (avec cardio)</button></div>
+        <p class="hint" id="loadHint">Charge de chaque sortie ≈ durée × intensité² (intensité = vitesse en km-effort rapportée à ton allure seuil du moment), sur le modèle du TSS. <b>Forme</b> (CTL) = moyenne de la charge sur ~6 semaines ; <b>fatigue</b> (ATL) = moyenne sur ~1 semaine ; <b>fraîcheur</b> (TSB) = forme − fatigue. Ces repères sont des estimations à partir de l'allure, pas des mesures.</p>
+        <div class="diag" id="trendDiag"></div>
+        <div class="tiles" id="trendTiles" style="margin-bottom:8px"></div>
+    <div class="sub" style="font-weight:600;margin:10px 0 4px">Volume hebdomadaire (16 dernières semaines)</div><div id="pWeek" class="plot" style="height:300px"></div>
+    <div class="sub" style="font-weight:600;margin:10px 0 4px">Volume mensuel (24 derniers mois)</div>
+        <div id="pVol" class="plot" style="height:280px"></div>
+    </details>
   </div>
 
-  <div class="card">
-    <h2>Allure selon le format de course</h2>
-    <p class="hint">Abscisse : km-effort = distance + D+/100. Ordonnée : allure (plus haut = plus rapide). La ligne grise relie l'allure médiane de chaque tranche de format.</p>
+  <div class="card cat" id="cat-prog">
+    <div class="cathead"><h2><span class="catn">2</span>Progression</h2><span class="sub">Est-ce que je m'améliore ?</span></div>
+          <div id="pVo2" class="plot" style="height:320px"></div>
+    <details class="more"><summary>Voir le détail</summary>
+          <p class="hint" id="vo2Hint">Ligne : meilleur VDOT sur 90 jours glissants, calculé à partir de toutes tes sorties (km-effort et temps en mouvement). Points : VDOT de tes meilleurs temps annuels sur 5 km, 10 km, semi et marathon. C'est une estimation à partir de l'allure, pas une mesure : elle baisse aussi quand tu fais peu de sorties rapides.</p>
+    <div class="sub" style="font-weight:600;margin:10px 0 4px">Temps selon le km-effort (et temps prévus)</div>
+        <p class="hint">Chaque point est une sortie (temps en mouvement ; temps total pour les courses, en gros points). Les courbes donnent le temps prévu pour chaque km-effort : d'après ta VO2max estimée actuelle, et d'après tes courses passées (prolongées par la loi de Riegel). Échelles logarithmiques.</p>
+        <div id="pKeT" class="plot" style="height:420px"></div>
+    <div class="sub" style="font-weight:600;margin:10px 0 4px">Meilleurs temps par année</div>
+        <p class="hint">Meilleurs temps estimés par année à partir de tes sorties dont la distance est proche de 5 km, 10 km, semi ou marathon (temps ramené à la distance exacte), avec le VDOT correspondant.</p>
+    <div class="scroll"><table id="beTable"></table></div>
+    </details>
+  </div>
+
+  <div class="card cat" id="cat-format">
+    <div class="cathead"><h2><span class="catn">3</span>Format</h2><span class="sub">Sur quel type de course suis-je le meilleur ?</span></div>
+          <div id="pFormat" class="plot" style="height:320px"></div>
+    <details class="more"><summary>Voir le détail</summary>
+          <p class="hint">Indice de performance par tranche de km-effort : VDOT (équivalent VO2max de Daniels) atteint sur tes 25 % meilleures sorties de chaque tranche. Plus la barre est haute, plus tu performes sur ce format par rapport à ta forme générale.</p>
+    <div class="sub" style="font-weight:600;margin:10px 0 4px">Allure selon le format (km-effort)</div>
+        <p class="hint">Abscisse : km-effort = distance + D+/100. Ordonnée : allure (plus haut = plus rapide). La ligne grise relie l'allure médiane de chaque tranche de format.</p>
     <div class="bar" style="margin-bottom:0">
       <button class="chip on" data-py="pace">Allure réelle (min/km)</button>
       <button class="chip" data-py="pke">Allure par km-effort</button>
     </div>
-    <div id="pScatter" class="plot" style="height:430px"></div>
+        <div id="pScatter" class="plot" style="height:430px"></div>
+    <div class="sub" style="font-weight:600;margin:14px 0 4px">Mes courses</div>
+        <p class="hint">Courses détectées dans ton archive : marquées « course » sur Strava, ou avec un classement du type « 123/456 » dans le titre ou la description. Tu peux en retirer (✕) ou en ajouter avec le lien de l'activité Strava. Strava ne donne pas accès aux temps des autres coureurs : le terrain fort / faible de chaque course est comparé à ta propre moyenne.</p>
+        <div class="scroll" style="max-height:420px"><table id="raceHist"></table></div>
+        <div class="bar" style="margin-top:10px"><label class="f">Ajouter une course (lien ou numéro de l'activité Strava)<input type="text" id="raceAdd" placeholder="https://www.strava.com/activities/123456789" style="width:360px"></label><button id="raceAddBtn">Ajouter</button><span class="sub" id="raceAddMsg"></span></div>
+    </details>
   </div>
 
-  <div class="card">
-    <h2>Temps selon le km-effort</h2>
-    <p class="hint">Chaque point est une sortie (temps en mouvement ; temps total pour les courses, en gros points). Les courbes donnent le temps prévu pour chaque km-effort : d'après ta VO2max estimée actuelle, et d'après tes courses passées (prolongées par la loi de Riegel). Échelles logarithmiques.</p>
-    <div id="pKeT" class="plot" style="height:420px"></div>
-  </div>
-
-  <div class="card">
-    <h2>Trail : montée, descente et terrain</h2>
-    <p class="hint" id="terrHint"></p>
-    <div class="diag" id="terrDiag"></div>
-    <div class="tiles" id="terrTiles" style="margin-bottom:8px"></div>
+  <div class="card cat" id="cat-terrain">
+    <div class="cathead"><h2><span class="catn">4</span>Terrain</h2><span class="sub">Montée, plat ou descente ?</span></div>
+        <div id="pTerr" class="plot" style="height:300px"></div>
+    <details class="more"><summary>Voir le détail</summary>
+        <p class="note">Indice 100 = ta vitesse moyenne de la sortie, ramenée au plat avec une courbe de vitesse réaliste selon la pente (à effort égal, on va environ 15 % plus vite en descente à −10 %, mais moins vite dans les descentes très raides, et 2 à 4 fois moins vite en montée raide). La comparaison se fait à l'intérieur de chaque sortie, donc à effort comparable ; les sorties de récup sont exclues et le filtre « Type » s'applique. Au-dessus de 100 : tu vas relativement plus vite sur ce terrain que la moyenne des traileurs ; en dessous : terrain à travailler.</p>
+        <p class="hint" id="terrHint"></p>
+        <div class="diag" id="terrDiag"></div>
+        <div class="tiles" id="terrTiles" style="margin-bottom:8px"></div>
     <div class="grid2">
       <div><div class="sub" style="font-weight:600;margin-bottom:4px">Vitesse ascensionnelle dans le temps</div><div id="pDph" class="plot" style="height:330px"></div>
         <p class="note">Gris : D+ par heure sur l'ensemble de la sortie (sorties de plus de 30 m D+/km). Orange : vitesse ascensionnelle mesurée uniquement dans les portions à plus de 10 % de pente. Ligne : médiane glissante sur 6 mois.</p></div>
       <div><div class="sub" style="font-weight:600;margin-bottom:4px">Vitesse verticale selon la pente</div><div id="pVam" class="plot" style="height:330px"></div>
         <p class="note">Dénivelé gagné (montée) ou perdu (descente) par heure, pour chaque tranche de pente. 12 derniers mois comparés aux années précédentes.</p></div>
     </div>
-    <div class="sub" style="font-weight:600;margin:10px 0 4px">Points forts et points faibles par terrain</div>
-    <div id="pTerr" class="plot" style="height:300px"></div>
-    <p class="note">Indice 100 = ta vitesse moyenne de la sortie, ramenée au plat avec une courbe de vitesse réaliste selon la pente (à effort égal, on va environ 15 % plus vite en descente à −10 %, mais moins vite dans les descentes très raides, et 2 à 4 fois moins vite en montée raide). La comparaison se fait à l'intérieur de chaque sortie, donc à effort comparable ; les sorties de récup sont exclues et le filtre « Type » s'applique. Au-dessus de 100 : tu vas relativement plus vite sur ce terrain que la moyenne des traileurs ; en dessous : terrain à travailler.</p>
+    </details>
   </div>
 
-  <div class="card">
-    <h2>Mes courses</h2>
-    <p class="hint">Courses détectées dans ton archive : marquées « course » sur Strava, ou avec un classement du type « 123/456 » dans le titre ou la description. Tu peux en retirer (✕) ou en ajouter avec le lien de l'activité Strava. Strava ne donne pas accès aux temps des autres coureurs : le terrain fort / faible de chaque course est comparé à ta propre moyenne.</p>
-    <div class="scroll" style="max-height:420px"><table id="raceHist"></table></div>
-    <div class="bar" style="margin-top:10px"><label class="f">Ajouter une course (lien ou numéro de l'activité Strava)<input type="text" id="raceAdd" placeholder="https://www.strava.com/activities/123456789" style="width:360px"></label><button id="raceAddBtn">Ajouter</button><span class="sub" id="raceAddMsg"></span></div>
-  </div>
-
-  <div class="grid2">
-    <div class="card">
-      <h2>Format où tu es le plus à l'aise</h2>
-      <p class="hint">Indice de performance par tranche de km-effort : VDOT (équivalent VO2max de Daniels) atteint sur tes 25 % meilleures sorties de chaque tranche. Plus la barre est haute, plus tu performes sur ce format par rapport à ta forme générale.</p>
-      <div id="pFormat" class="plot" style="height:320px"></div>
-    </div>
-    <div class="card">
-      <h2>VO2max estimée dans le temps</h2>
-      <p class="hint" id="vo2Hint">Ligne : meilleur VDOT sur 90 jours glissants, calculé à partir de toutes tes sorties (km-effort et temps en mouvement). Points : VDOT de tes meilleurs temps annuels sur 5 km, 10 km, semi et marathon. C'est une estimation à partir de l'allure, pas une mesure : elle baisse aussi quand tu fais peu de sorties rapides.</p>
-      <div id="pVo2" class="plot" style="height:320px"></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>Volume mensuel</h2>
-    <p class="hint">Kilomètres courus par mois (24 derniers mois).</p>
-    <div id="pVol" class="plot" style="height:280px"></div>
-  </div>
-
-  <div class="card">
-    <h2>Fréquence cardiaque</h2>
-    <p class="hint" id="hrHint"></p>
+  <div class="card cat" id="cat-cardio">
+    <div class="cathead"><h2><span class="catn">5</span>Cardio</h2><span class="sub">Mon cœur travaille-t-il mieux ?</span></div>
+    <div id="pHrEff" class="plot" style="height:300px"></div>
+    <details class="more"><summary>Voir le détail</summary>
+        <p class="hint" id="hrHint"></p>
     <div class="bar">
       <label class="f">FC max<input type="number" id="hrMax" value="191" style="width:80px"></label>
       <label class="f">FC repos<input type="number" id="hrRest" value="55" style="width:80px"></label>
       <span id="hsWrap" style="display:none"><span class="sub">Cardio :</span> <button class="chip on" data-hs="all">Toutes les sorties</button><button class="chip" data-hs="strap">Ceinture seulement</button></span>
       <span><span class="sub">Vitesse / FC :</span> <button class="chip on" data-hv="ke">en km-effort</button><button class="chip" data-hv="real">vitesse réelle</button></span>
     </div>
+            <p class="note">Vitesse divisée par la FC, soit les mètres parcourus par battement de cœur (en km-effort : distance + D+/100 ; ou en vitesse réelle). Calculée uniquement sur les sorties d'endurance, régulières, pour comparer ce qui est comparable ; les sorties avec ceinture cardio sont en points pleins, celles au poignet en points clairs. Une courbe qui monte = tu cours plus vite pour le même effort cardiaque. Elle varie aussi avec la chaleur, la fatigue et le terrain.</p></div>
     <div class="grid2">
-      <div><div class="sub" style="font-weight:600;margin-bottom:4px">Vitesse / FC dans le temps (sorties d'endurance)</div><div id="pHrEff" class="plot" style="height:320px"></div>
-        <p class="note">Vitesse divisée par la FC, soit les mètres parcourus par battement de cœur (en km-effort : distance + D+/100 ; ou en vitesse réelle). Calculée uniquement sur les sorties d'endurance, régulières, pour comparer ce qui est comparable ; les sorties avec ceinture cardio sont en points pleins, celles au poignet en points clairs. Une courbe qui monte = tu cours plus vite pour le même effort cardiaque. Elle varie aussi avec la chaleur, la fatigue et le terrain.</p></div>
       <div><div class="sub" style="font-weight:600;margin-bottom:4px">Allure selon la FC</div><div id="pHrPace" class="plot" style="height:320px"></div>
         <p class="note">Chaque point est une sortie. Si les points récents (en orange) sont plus hauts que les anciens à FC égale, ta forme aérobie progresse.</p></div>
     </div>
-    <div class="diag" id="hrTrendDiag" style="margin-top:10px"></div>
+        <div class="diag" id="hrTrendDiag" style="margin-top:10px"></div>
     <div class="grid2">
       <div><div class="sub" style="font-weight:600;margin-bottom:4px">Allure à fréquence cardiaque égale, dans le temps</div><div id="pHrTrend" class="plot" style="height:320px"></div>
         <p class="note" id="hrTrendNote"></p></div>
       <div><div class="sub" style="font-weight:600;margin-bottom:4px">FC selon la durée de l'effort</div><div id="pHrDur" class="plot" style="height:320px"></div>
         <p class="note">Chaque point : FC moyenne d'une sortie selon sa durée (courses en gros points). La courbe orange relie les FC les plus hautes que tu tiens pour chaque durée (95ᵉ centile, ou ta FC de course si elle est plus haute) : c'est ta FC cible maximale pour un effort de cette durée.</p></div>
     </div>
-    <div class="tiles" id="hrTargets" style="margin:6px 0 10px"></div>
+        <div class="tiles" id="hrTargets" style="margin:6px 0 10px"></div>
     <div class="sub" style="font-weight:600;margin:6px 0 4px">Détail des sorties (période choisie)</div>
-    <div class="scroll" style="max-height:300px"><table id="hrTable"></table></div>
+        <div class="scroll" style="max-height:300px"><table id="hrTable"></table></div>
+    </details>
   </div>
 
-  <div class="card">
-    <h2>Meilleurs temps par année</h2>
-    <p class="hint">Meilleurs temps estimés par année à partir de tes sorties dont la distance est proche de 5 km, 10 km, semi ou marathon (temps ramené à la distance exacte), avec le VDOT correspondant.</p>
-    <div class="scroll"><table id="beTable"></table></div>
-  </div>
+  <div class="tiles" id="tiles" style="display:none"></div>
 </section>
 
 <!-- ============ PREPARATION ============ -->
@@ -829,7 +833,7 @@ async function garminTest(){
   try{ relay? localStorage.setItem('cairn_grelay',relay) : localStorage.removeItem('cairn_grelay'); }catch(e){}
   GHOST = relay || 'https://personal.connectapi.garmin.com';
   $('#gRun').disabled=true;
-  log(`RAPPORT TEST GARMIN – Cairn v2.4 – ${new Date().toLocaleString('fr-FR')}`);
+  log(`RAPPORT TEST GARMIN – Cairn v2.5 – ${new Date().toLocaleString('fr-FR')}`);
   log(`Appareil : ${/iPhone|iPad/.test(navigator.userAgent)?'iPhone/iPad':/Android/.test(navigator.userAgent)?'Android':'ordinateur'} · ${matchMedia('(display-mode: standalone)').matches?'appli installée':'navigateur'}`);
   try{
     if(relay){ log('\n0) Relais : '+relay.replace(/^https:\/\//,'').replace(/^[^.]+/,'…'));
@@ -1357,17 +1361,36 @@ function renderHrDur(){
 
 
 /* ---------- Conclusions sous chaque graphique ---------- */
+const VERD={};
 function verdict(id, k, v, s, text, cls){
   const el=document.getElementById(id); if(!el) return;
   let d=document.getElementById('vd-'+id);
   if(!d){ d=document.createElement('div'); d.id='vd-'+id; el.insertAdjacentElement('afterend',d); }
+  VERD[id] = text? {k,v,s,text,cls} : null;
   if(!text){ d.style.display='none'; return; }
   d.style.display=''; d.className='verdict '+(cls||'');
   d.innerHTML=`<div class="vm"><div class="k">${k}</div><div class="v">${v}</div>${s?`<div class="s">${s}</div>`:''}</div><div class="vt">${text}</div>`;
 }
 const sgn = (x,d=0) => (x>=0?'+':'−')+Math.abs(x).toFixed(d);
 const safe = f => { try{ f(); }catch(e){ console.log('verdict',e); } };
-function perfVerdicts(){ [vLoad,vWeek,vScatter,vKeT,vDph,vVam,vTerr,vFormat,vVo2,vVol].forEach(f=>safe(f)); hrVerdicts(); }
+function perfVerdicts(){ [vLoad,vWeek,vScatter,vKeT,vDph,vVam,vTerr,vFormat,vVo2,vVol].forEach(f=>safe(f)); hrVerdicts(); safe(renderBrief); }
+const plain = h => String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+const firstSent = h => { const t=plain(h); const m=t.match(/^.{20,170}?[.!](\s|$)/); return m? m[0].trim() : (t.length>170? t.slice(0,167)+'…' : t); };
+function renderBrief(){
+  const el=document.getElementById('brief'); if(!el) return;
+  const T=[];
+  // 1. forme du moment : fraîcheur du jour
+  try{ const LS=loadSeries(), l=LS[LS.length-1];
+    if(l){ const tsb=l.ctl-l.atl, st= tsb>15? ['reposé','good','Tu peux charger : séances dures ou sortie longue.'] : tsb>=5? ['frais','good','Bon moment pour une séance de qualité ou une course.'] : tsb>=-10? ['équilibré','','Tu t\'entraînes normalement, la forme se construit.'] : tsb>=-25? ['chargé','warn','Fatigue en hausse : prévois un ou deux jours plus faciles.'] : ['très fatigué','bad','Lève le pied quelques jours pour assimiler.'];
+      T.push(['cat-forme','Forme du moment',`${tsb>=0?'+':''}${Math.round(tsb)} · ${st[0]}`,`Fraîcheur du jour (forme ${Math.round(l.ctl)}, fatigue ${Math.round(l.atl)}). ${st[2]}`,st[1]]); }
+    else T.push(['cat-forme','Forme du moment','–','Pas assez de sorties récentes.','']); }catch(e){ T.push(['cat-forme','Forme du moment','–','','']); }
+  const V=(id,name)=>{ const x=VERD[id]; return x? [name, plain(x.v), plain(x.s)+(x.text? ' — '+firstSent(x.text):''), x.cls||''] : [name,'–','Pas assez de données sur cette sélection.','']; };
+  const [n2,v2,d2,c2]=V('pVo2','Progression'); T.push(['cat-prog',n2,v2+' <span class="sub">VO2max</span>',d2,c2]);
+  const [n3,v3,d3,c3]=V('pFormat','Format'); T.push(['cat-format',n3,v3,d3,c3]);
+  const [n4,v4,d4,c4]=V('pTerr','Terrain'); T.push(['cat-terrain',n4,v4,d4,c4]);
+  const [n5,v5,d5,c5]=V('pHrEff','Cardio'); T.push(['cat-cardio',n5,v5,d5,c5]);
+  el.innerHTML=T.map((t,i)=>`<div class="tile" data-go="${t[0]}"><div class="k"><b>${i+1}</b>${t[1]}</div><div class="v ${t[4]}" style="font-size:20px">${t[2]}</div><div class="d">${t[3]}</div></div>`).join('');
+}
 function hrVerdicts(){ [vHrEff,vHrPace,vHrTrend,vHrDur].forEach(f=>safe(f)); }
 const runsAll = () => DATA.acts.filter(a=>(a.s==='Run'||a.s==='TrailRun') && (pt==='all'||a.s===pt));
 const inDays = (a,from,to) => { const g=ageD(a); return g>=from && g<to; };
@@ -1608,8 +1631,15 @@ const AX = {gridcolor:'#ecebe7',zerolinecolor:'#e2e0db',linecolor:'#e2e0db'};
 const MOBILE = matchMedia('(max-width:760px)').matches;
 const CFG = MOBILE? {displaylogo:false,responsive:true,displayModeBar:false,scrollZoom:false} : {displaylogo:false,responsive:true,modeBarButtonsToRemove:['select2d','lasso2d','autoScale2d','toggleSpikelines']};
 if(MOBILE){ PL.dragmode=false; PL.margin={l:46,r:8,t:8,b:40}; PL.font.size=11; }
-let pt='all', pp=0, py='pace';
+let pt='all', pp=1, py='pace';
+try{ const v=localStorage.getItem('cairn_pp'); if(v!==null) pp=+v; const t=localStorage.getItem('cairn_pt'); if(t) pt=t; }catch(e){}
 function initPerf(){
+  $('#fPt').value=pt; $('#fPp').value=String(pp); $('#fPk').value=pk;
+  $('#fPt').onchange=e=>{ try{localStorage.setItem('cairn_pt',e.target.value);}catch(_){} $(`[data-pt="${e.target.value}"]`).click(); };
+  $('#fPp').onchange=e=>{ try{localStorage.setItem('cairn_pp',e.target.value);}catch(_){} $(`[data-pp="${e.target.value}"]`).click(); };
+  $('#fPk').onchange=e=>$(`[data-pk="${e.target.value}"]`).click();
+  $$('#v-performance details.more').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) setTimeout(()=>d.querySelectorAll('.js-plotly-plot').forEach(el=>{ try{ Plotly.Plots.resize(el); }catch(e){} }),30); }));
+  $$('#brief').forEach(el=>el.onclick=e=>{ const t=e.target.closest('[data-go]'); if(t) document.getElementById(t.dataset.go).scrollIntoView({behavior:'smooth',block:'start'}); });
   $$('[data-pt]').forEach(b=>b.onclick=()=>{pt=b.dataset.pt;$$('[data-pt]').forEach(x=>x.classList.toggle('on',x===b));renderPerf();});
   $$('[data-pp]').forEach(b=>b.onclick=()=>{pp=+b.dataset.pp;$$('[data-pp]').forEach(x=>x.classList.toggle('on',x===b));renderPerf();});
   $$('[data-pk]').forEach(b=>{ b.classList.toggle('on',b.dataset.pk===pk); b.onclick=()=>{pk=b.dataset.pk;try{localStorage.setItem('cairn_pk',pk);}catch(e){}$$('[data-pk]').forEach(x=>x.classList.toggle('on',x===b));renderPerf();}; });
