@@ -162,7 +162,7 @@ header{padding-top:max(12px,env(safe-area-inset-top))}
 </head>
 <body>
 <header>
-  <div><h1><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><ellipse cx="12" cy="19.5" rx="9" ry="3.2" fill="#52514e"/><ellipse cx="12" cy="13.6" rx="6.4" ry="2.8" fill="#7d7b75"/><ellipse cx="12" cy="8.6" rx="4.2" ry="2.3" fill="#a5a29b"/><ellipse cx="12" cy="4.4" rx="2.4" ry="1.7" fill="var(--accent)"/></svg>Cairn<span> · carnet de trail · v2.5</span></h1><div class="sub" id="subtitle"></div><div class="sub" id="gStat" style="font-size:11.5px"></div></div>
+  <div><h1><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><ellipse cx="12" cy="19.5" rx="9" ry="3.2" fill="#52514e"/><ellipse cx="12" cy="13.6" rx="6.4" ry="2.8" fill="#7d7b75"/><ellipse cx="12" cy="8.6" rx="4.2" ry="2.3" fill="#a5a29b"/><ellipse cx="12" cy="4.4" rx="2.4" ry="1.7" fill="var(--accent)"/></svg>Cairn<span> · carnet de trail · v2.5.1</span></h1><div class="sub" id="subtitle"></div><div class="sub" id="gStat" style="font-size:11.5px"></div></div>
   <nav>
     <a href="#carte" data-v="carte"><span class="lg">1 · Terrain de jeu</span><span class="sm"><span class="ic">🗺️</span>Terrain</span></a>
     <a href="#performance" data-v="performance"><span class="lg">2 · Sous la frontale</span><span class="sm"><span class="ic">📈</span>Forme</span></a>
@@ -285,15 +285,13 @@ header{padding-top:max(12px,env(safe-area-inset-top))}
         <p class="note">Chaque point est une sortie. Si les points récents (en orange) sont plus hauts que les anciens à FC égale, ta forme aérobie progresse.</p></div>
     </div>
         <div class="diag" id="hrTrendDiag" style="margin-top:10px"></div>
-    <div class="grid2">
+    <div>
       <div><div class="sub" style="font-weight:600;margin-bottom:4px">Allure à fréquence cardiaque égale, dans le temps</div><div id="pHrTrend" class="plot" style="height:320px"></div>
         <p class="note" id="hrTrendNote"></p></div>
-      <div><div class="sub" style="font-weight:600;margin-bottom:4px">FC selon la durée de l'effort</div><div id="pHrDur" class="plot" style="height:320px"></div>
-        <p class="note">Chaque point : FC moyenne d'une sortie selon sa durée (courses en gros points). La courbe orange relie les FC les plus hautes que tu tiens pour chaque durée (95ᵉ centile, ou ta FC de course si elle est plus haute) : c'est ta FC cible maximale pour un effort de cette durée.</p></div>
+      
     </div>
         <div class="tiles" id="hrTargets" style="margin:6px 0 10px"></div>
-    <div class="sub" style="font-weight:600;margin:6px 0 4px">Détail des sorties (période choisie)</div>
-        <div class="scroll" style="max-height:300px"><table id="hrTable"></table></div>
+        
     </details>
   </div>
 
@@ -833,7 +831,7 @@ async function garminTest(){
   try{ relay? localStorage.setItem('cairn_grelay',relay) : localStorage.removeItem('cairn_grelay'); }catch(e){}
   GHOST = relay || 'https://personal.connectapi.garmin.com';
   $('#gRun').disabled=true;
-  log(`RAPPORT TEST GARMIN – Cairn v2.5 – ${new Date().toLocaleString('fr-FR')}`);
+  log(`RAPPORT TEST GARMIN – Cairn v2.5.1 – ${new Date().toLocaleString('fr-FR')}`);
   log(`Appareil : ${/iPhone|iPad/.test(navigator.userAgent)?'iPhone/iPad':/Android/.test(navigator.userAgent)?'Android':'ordinateur'} · ${matchMedia('(display-mode: standalone)').matches?'appli installée':'navigateur'}`);
   try{
     if(relay){ log('\n0) Relais : '+relay.replace(/^https:\/\//,'').replace(/^[^.]+/,'…'));
@@ -1348,6 +1346,10 @@ function hrEnvelope(){
   return HRENV={pts,f,at:h=> f? f.f(Math.log(Math.max(.25,h))) : NaN};
 }
 function renderHrDur(){
+  { const env=hrEnvelope(), mx=+$('#hrMax').value||191;
+  $('#hrTargets').innerHTML=[[1,'1 h (10 km)'],[2,'2 h (semi, trail court)'],[4,'4 h (trail 30–40 km)'],[8,'8 h (trail long)']].map(([h,l])=>{ const v=env.at(h); return `<div class="tile"><div class="k">FC cible ${l}</div><div class="v">${isNaN(v)?'–':Math.round(v-4)+'–'+Math.round(v)+' bpm'}</div><div class="d">${isNaN(v)?'':Math.round(v/mx*100)+' % de ta FC max'}</div></div>`; }).join('');
+  }
+  if(!document.getElementById('pHrDur')) return;
   const L=DATA.acts.filter(a=>(a.s==='Run'||a.s==='TrailRun') && ptOK(a) && (hs==='all'||a.st===1) && a.hr>100 && a.hr<210 && runTime(a)>=600 && (!pp||daysAgo(a.d,365*pp)));
   const env=hrEnvelope(), norm=L.filter(a=>!a.rc), rc=L.filter(a=>a.rc), hx=[]; for(let h=.25;h<=14;h*=1.15) hx.push(h);
   Plotly.react('pHrDur',[
@@ -1355,8 +1357,6 @@ function renderHrDur(){
     {type:'scatter',mode:'markers',name:'Courses',x:rc.map(a=>a.et/3600),y:rc.map(a=>a.hr),customdata:rc.map(a=>[a.n,fmtDate(a.d),fmtH(a.et)]),marker:{size:13,color:'#c0362c',line:{width:2,color:'#fcfcfb'}},hovertemplate:'<b>%{customdata[0]}</b><br>%{customdata[1]} · %{customdata[2]}<br>FC %{y:.0f}<extra></extra>'},
     {type:'scatter',mode:'lines',name:'FC haute soutenable',x:hx,y:hx.map(env.at),line:{color:'#eb6834',width:3.5},hovertemplate:'%{x:.1f} h : %{y:.0f} bpm<extra></extra>'},
   ],{...PL,legend:{orientation:'h',y:1.12,x:0},xaxis:{...AX,type:'log',title:'Durée',tickvals:[.25,.5,1,2,3,4,6,8,12],ticktext:['15 min','30 min','1 h','2 h','3 h','4 h','6 h','8 h','12 h']},yaxis:{...AX,title:'FC moyenne (bpm)'}},CFG);
-  const mx=+$('#hrMax').value||191;
-  $('#hrTargets').innerHTML=[[1,'1 h (10 km)'],[2,'2 h (semi, trail court)'],[4,'4 h (trail 30–40 km)'],[8,'8 h (trail long)']].map(([h,l])=>{ const v=env.at(h); return `<div class="tile"><div class="k">FC cible ${l}</div><div class="v">${isNaN(v)?'–':Math.round(v-4)+'–'+Math.round(v)+' bpm'}</div><div class="d">${isNaN(v)?'':Math.round(v/mx*100)+' % de ta FC max'}</div></div>`; }).join('');
 }
 
 
@@ -1897,7 +1897,7 @@ function renderHR(){
   const list = all.filter(a=>!pp || daysAgo(a.d,365*pp));
   const first = all.length? all[0].d : null;
   $('#hrHint').innerHTML = all.length? `${all.length} sorties de course avec cardio (depuis ${fmtDate(first)}), dont ${list.length} sur la période choisie. « % réserve » = part de ta réserve cardiaque utilisée (ajuste FC max et repos). ${(n=>n? `Source du cardio connue (fichiers Garmin) pour ${n} sorties, dont ${all.filter(a=>a.st===1).length} avec ceinture : la FC au poignet compte moins dans la VO2max cardio, surtout en fractionné et en trail.` : 'Connecte Garmin (écran Données) pour savoir quelles sorties ont été faites avec la ceinture cardio.')(all.filter(a=>a.st!==undefined).length)}` : 'Aucune sortie avec fréquence cardiaque sur cette sélection.';
-  if(!list.length){ $('#hrTable').innerHTML=''; Plotly.react('pHrEff',[],{...PL},CFG); Plotly.react('pHrPace',[],{...PL},CFG); return; }
+  if(!list.length){ Plotly.react('pHrEff',[],{...PL},CFG); Plotly.react('pHrPace',[],{...PL},CFG); return; }
   $('#hsWrap').style.display = DATA.acts.filter(a=>a.st===1).length>=3? '' : 'none';
   // vitesse / FC dans le temps (sorties d'endurance) + médiane glissante 60 j
   const steady=list.filter(a=>kindOf(a)==='endurance');
@@ -1923,7 +1923,7 @@ function renderHR(){
     return `<tr><td>${fmtDate(a.d)}</td><td>${a.n.replace(/</g,'&lt;').slice(0,34)}</td><td class="n">${a.km.toFixed(1)} km</td><td class="n">${a.dp} m</td><td class="n">${pace(a.mt/a.km)}</td><td class="n">${Math.round(a.hr)}${a.hrm?` <span class="sub">/ ${a.hrm}</span>`:''}${a.st===1?' ❤️':a.st===0?' <span class="sub">⌚</span>':''}</td><td>${({course:'course',seance:'séance',endurance:'endurance',recup:'récup'})[kindOf(a)]||''}</td><td class="n">${Math.round(hrr*100)} %</td><td class="n">${hrEff(a).toFixed(2)}</td><td class="n">${(v=>isNaN(v)?'–':v.toFixed(1))(vo2hr(a))}</td></tr>`; }).join('');
   const avg = list.reduce((s,a)=>s+a.hr,0)/list.length, eff=q((steady.length?steady:list).map(hrEff),.5);
   setTimeout(()=>{ renderHrTrend(); renderHrDur(); hrVerdicts(); },0);
-  $('#hrTable').innerHTML = `<tr><th>Date</th><th>Sortie</th><th class="n">Dist.</th><th class="n">D+</th><th class="n">Allure</th><th class="n">FC moy. / max</th><th>Type</th><th class="n">% réserve</th><th class="n">Vitesse / FC</th><th class="n">VO2max cardio</th></tr>
+  if(document.getElementById('hrTable')) $('#hrTable').innerHTML = `<tr><th>Date</th><th>Sortie</th><th class="n">Dist.</th><th class="n">D+</th><th class="n">Allure</th><th class="n">FC moy. / max</th><th>Type</th><th class="n">% réserve</th><th class="n">Vitesse / FC</th><th class="n">VO2max cardio</th></tr>
   <tr><td colspan="5"><b>Moyenne (${list.length} sorties)</b></td><td class="n"><b>${Math.round(avg)}</b></td><td></td><td class="n"><b>${Math.round((avg-rs)/(mx-rs)*100)} %</b></td><td class="n"><b>${eff.toFixed(2)}</b> <span class="sub">(médiane)</span></td><td class="n">${(v=>isNaN(v)?'–':'<b>'+v.toFixed(1)+'</b> <span class="sub">(30 j)</span>')(vo2hrNow())}</td></tr>${rows}`;
 }
 function renderBE(){
