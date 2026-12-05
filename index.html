@@ -163,7 +163,7 @@ header{padding-top:max(12px,env(safe-area-inset-top))}
 </head>
 <body>
 <header>
-  <div><h1><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><ellipse cx="12" cy="19.5" rx="9" ry="3.2" fill="#52514e"/><ellipse cx="12" cy="13.6" rx="6.4" ry="2.8" fill="#7d7b75"/><ellipse cx="12" cy="8.6" rx="4.2" ry="2.3" fill="#a5a29b"/><ellipse cx="12" cy="4.4" rx="2.4" ry="1.7" fill="var(--accent)"/></svg>Cairn<span> · carnet de trail · v2.5.2</span></h1><div class="sub" id="subtitle"></div><div class="sub" id="gStat" style="font-size:11.5px"></div></div>
+  <div><h1><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><ellipse cx="12" cy="19.5" rx="9" ry="3.2" fill="#52514e"/><ellipse cx="12" cy="13.6" rx="6.4" ry="2.8" fill="#7d7b75"/><ellipse cx="12" cy="8.6" rx="4.2" ry="2.3" fill="#a5a29b"/><ellipse cx="12" cy="4.4" rx="2.4" ry="1.7" fill="var(--accent)"/></svg>Cairn<span> · carnet de trail · v2.5.3</span></h1><div class="sub" id="subtitle"></div><div class="sub" id="gStat" style="font-size:11.5px"></div></div>
   <nav>
     <a href="#carte" data-v="carte"><span class="lg">1 · Terrain de jeu</span><span class="sm"><span class="ic">🗺️</span>Terrain</span></a>
     <a href="#performance" data-v="performance"><span class="lg">2 · Sous la frontale</span><span class="sm"><span class="ic">📈</span>Forme</span></a>
@@ -381,7 +381,7 @@ header{padding-top:max(12px,env(safe-area-inset-top))}
     <ol class="steps">
       <li><b>Crée ta clé</b> (sur ordinateur, c'est plus simple) : va sur <a href="https://connect.garmin.com" target="_blank" rel="noopener">connect.garmin.com</a>, connecte-toi, ouvre les <b>paramètres de ton compte</b> → rubrique <b>« Personal API Key »</b> (clé API personnelle) → <b>Create Key</b>. Accepte les conditions et choisis la durée la plus longue (1 an).</li>
       <li><b>Copie la clé tout de suite</b> : Garmin ne l'affiche qu'une seule fois. C'est comme un mot de passe : ne l'envoie à personne.</li>
-      <li>Ci-dessous, appuie sur <b>Réglages</b> : colle <b>l'adresse du relais</b> (donnée par la personne qui t'a partagé Cairn ; le relais fait le lien entre Cairn et Garmin, sans rien garder) et <b>ta clé</b>, puis <b>Enregistrer et synchroniser</b>.</li>
+      <li>Ci-dessous, appuie sur <b>Réglages</b> et colle <b>ta clé</b>, puis <b>Enregistrer et synchroniser</b>. L'adresse du relais est déjà remplie : le relais fait le lien entre Cairn et Garmin, sans rien garder.</li>
       <li>Appuie une fois sur <b>« Compléter l'historique »</b> : Cairn télécharge le détail de tes anciennes courses (quelques minutes ; tu peux arrêter et reprendre).</li>
       <li>C'est tout : la synchro se fait ensuite toute seule. Quand la clé expire (au bout d'un an), crée-en une nouvelle et colle-la dans Réglages.</li>
     </ol>
@@ -398,7 +398,7 @@ header{padding-top:max(12px,env(safe-area-inset-top))}
       <div id="gcForm" style="display:none;margin-top:10px">
         <label class="f" style="display:block">Adresse du relais<input type="url" id="gcRelay" autocomplete="off" spellcheck="false" placeholder="https://cairn-garmin.….workers.dev" style="width:100%;margin-top:4px;padding:8px;font:inherit;border:1px solid #d6d3cc;border-radius:8px"></label>
         <label class="f" style="display:block;margin-top:8px">Clé API personnelle Garmin<input type="password" id="gcKey" autocomplete="off" spellcheck="false" style="width:100%;margin-top:4px;padding:8px;font:inherit;border:1px solid #d6d3cc;border-radius:8px"></label>
-        <p class="note">La clé est enregistrée <b>sur cet appareil seulement</b> (c'est ce qui permet la synchro automatique à chaque ouverture) et n'est envoyée qu'à Garmin, via ton relais. Elle expire à la date choisie dans Garmin Connect : il suffira d'en coller une nouvelle. Comment créer la clé et le relais : <a href="#garmin">page de test</a>.</p>
+        <p class="note">La clé est enregistrée <b>sur cet appareil seulement</b> (c'est ce qui permet la synchro automatique à chaque ouverture) et n'est envoyée qu'à Garmin, via le relais de Cairn. Elle expire à la date choisie dans Garmin Connect : il suffira d'en coller une nouvelle. Comment créer la clé et le relais : <a href="#garmin">page de test</a>.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" id="gcSave">Enregistrer et synchroniser</button><button id="gcForget">Déconnecter Garmin</button></div>
       </div>
     </div>
@@ -805,7 +805,7 @@ function showGarmin(){
   $$('nav a').forEach(a=>a.classList.toggle('on', a.dataset.v==='accueil'));
   if(_gInit) return; _gInit=true;
   let saved=''; try{ saved=localStorage.getItem('cairn_gkey')||''; }catch(e){}
-  try{ $('#gRelay').value=localStorage.getItem('cairn_grelay')||''; }catch(e){}
+  try{ $('#gRelay').value=localStorage.getItem('cairn_grelay')||GRELAY_DEFAULT; }catch(e){ $('#gRelay').value=GRELAY_DEFAULT; }
   if(saved){ $('#gKey').value=saved; $('#gKeep').checked=true; $('#gForget').style.display=''; }
   $('#gRun').onclick=garminTest;
   $('#gForget').onclick=()=>{ try{ localStorage.removeItem('cairn_gkey'); }catch(e){} $('#gKey').value=''; $('#gKeep').checked=false; $('#gForget').style.display='none'; };
@@ -845,7 +845,7 @@ async function garminTest(){
   try{ relay? localStorage.setItem('cairn_grelay',relay) : localStorage.removeItem('cairn_grelay'); }catch(e){}
   GHOST = relay || 'https://personal.connectapi.garmin.com';
   $('#gRun').disabled=true;
-  log(`RAPPORT TEST GARMIN – Cairn v2.5.2 – ${new Date().toLocaleString('fr-FR')}`);
+  log(`RAPPORT TEST GARMIN – Cairn v2.5.3 – ${new Date().toLocaleString('fr-FR')}`);
   log(`Appareil : ${/iPhone|iPad/.test(navigator.userAgent)?'iPhone/iPad':/Android/.test(navigator.userAgent)?'Android':'ordinateur'} · ${matchMedia('(display-mode: standalone)').matches?'appli installée':'navigateur'}`);
   try{
     if(relay){ log('\n0) Relais : '+relay.replace(/^https:\/\//,'').replace(/^[^.]+/,'…'));
@@ -917,7 +917,8 @@ const GTYPE={running:'Run',street_running:'Run',track_running:'Run',treadmill_ru
   resort_skiing_snowboarding_ws:'AlpineSki',resort_skiing:'AlpineSki',resort_snowboarding:'AlpineSki',backcountry_skiing_snowboarding_ws:'BackcountrySki',backcountry_skiing:'BackcountrySki',skate_skiing_ws:'NordicSki',cross_country_skiing_ws:'NordicSki',
   strength_training:'WeightTraining',indoor_cardio:'Workout',hiit:'Workout',fitness_equipment:'Workout',yoga:'Yoga',pilates:'Yoga',rock_climbing:'RockClimbing',bouldering:'RockClimbing',indoor_climbing:'RockClimbing',
   rowing:'Rowing',indoor_rowing:'Rowing',kayaking_v2:'Kayaking',kayaking:'Kayaking',stand_up_paddleboarding_v2:'StandUpPaddling',stand_up_paddleboarding:'StandUpPaddling',paddelball:'Padel',padel:'Padel',tennis:'Tennis',soccer:'Soccer'};
-const gCfg=()=>{ let r='',k=''; try{ r=localStorage.getItem('cairn_grelay')||''; k=localStorage.getItem('cairn_gkey')||''; }catch(e){} return {relay:r.trim().replace(/\/+$/,''), key:k.trim()}; };
+const GRELAY_DEFAULT='https://cairn-garmin.mercey-olivier.workers.dev';   // relais commun de Cairn (modifiable dans Réglages)
+const gCfg=()=>{ let r='',k=''; try{ r=localStorage.getItem('cairn_grelay')||''; k=localStorage.getItem('cairn_gkey')||''; }catch(e){} return {relay:(r.trim()||GRELAY_DEFAULT).replace(/\/+$/,''), key:k.trim()}; };
 let GSTORE=null, _gTok=null, _gBusy=false, _gStop=false;
 async function gLoad(){ if(GSTORE) return GSTORE; try{ GSTORE=await IDB.get('kv','garmin'); }catch(e){} if(!GSTORE||!GSTORE.acts) GSTORE={acts:{},last:null}; return GSTORE; }
 async function gSave(){ try{ await IDB.put('kv',GSTORE,'garmin'); }catch(e){} }
@@ -1048,7 +1049,7 @@ async function gcRender(){
   const c=gCfg(), G=await gLoad(), A=Object.values(G.acts), R=A.filter(r=>r.s==='Run'||r.s==='TrailRun'), on=!!(c.relay&&c.key);
   $('#gcState').innerHTML = on? '<b style="color:#0b7a55">connecté</b>' : 'non connecté';
   $('#gcInfo').innerHTML = on? (A.length? `${A.length} activités Garmin · dernière synchro ${G.last? ago(G.last):'–'} · ${R.filter(r=>r.fit&&!r.fitErr).length} / ${R.length} courses avec fichier détaillé, dont ${R.filter(r=>r.st===1).length} avec ceinture cardio.${G.hist?'':' <b>Historique pas encore complété</b> : appuie sur « Compléter l\'historique » (une fois, quelques minutes).'}` : 'Aucune synchro pour l\'instant : appuie sur « Synchroniser maintenant ».')
-    : 'Mets à jour Cairn automatiquement depuis ta montre Garmin : nouvelles sorties, cardio, ceinture ou poignet, profils de pente. Il faut une clé API personnelle Garmin et ton relais : ouvre « Réglages ».';
+    : 'Mets à jour Cairn automatiquement depuis ta montre Garmin : nouvelles sorties, cardio, ceinture ou poignet, profils de pente. Il suffit de ta clé API personnelle Garmin (voir les étapes ci-dessus) : ouvre « Réglages ».';
   $('#gcSync').style.display=on&&!_gBusy?'':'none'; $('#gcFull').style.display=on&&!_gBusy?'':'none'; $('#gcStop').style.display=_gBusy?'':'none';
 }
 async function gcRun(full){
