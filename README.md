@@ -28,6 +28,7 @@ Pour mettre tes données à jour, refais une archive Strava et utilise « ⟳ Do
 
 | Version | Date | Contenu |
 |---|---|---|
+| v2.5.2 | 05/12/2026 | Écran Données réorganisé : 1) historique Strava, 2) mise à jour automatique Garmin avec un pas-à-pas pour créer la clé API |
 | v2.5.1 | 05/12/2026 | Cardio : retrait du graphique « FC selon la durée de l'effort » et du tableau de toutes les sorties |
 | v2.5 | 04/12/2026 | Onglet Forme simplifié : écran « En bref » (5 chiffres clés), 5 catégories (Forme du moment, Progression, Format, Terrain, Cardio) avec un graphique clé chacune et « Voir le détail » ; filtres regroupés en une ligne (12 mois par défaut) ; « Mes courses » rangé dans le détail de Format |
 | v2.4 | 23/11/2026 | Synchro Garmin automatique (via relais) : nouvelles sorties, ceinture ou poignet, profils de pente, zones ; type de sortie (course, séance, endurance, récup) et filtre dans les analyses ; vitesse/FC sur les sorties d'endurance ; points forts par pente avec une courbe de vitesse réaliste ; forme d'endurance dans les estimations ; fraîcheur prévue le jour J ; ajout de courses au calendrier |
